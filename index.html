@@ -73,6 +73,8 @@ figcaption{font-size:14px;color:#9aa1ab;margin-top:8px}
 /* research */
 .thread{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 40px;padding:26px 0;border-top:1px solid var(--line)}
 .thread:last-child{border-bottom:1px solid var(--line)}
+h3.sub{font-family:Archivo;font-size:24px;font-weight:800;margin:48px 0 4px}
+h3.lead{font-family:Archivo;font-size:24px;font-weight:800;margin:0 0 4px}
 .thread .k{font-family:Archivo;font-weight:800;font-size:22px;line-height:1.15}
 .thread .k small{display:block;font-family:"IBM Plex Sans";font-weight:500;font-size:14px;color:var(--red);margin-top:6px}
 .thread p{margin:0;max-width:70ch}
@@ -137,7 +139,7 @@ footer{background:var(--hero);color:#7f8691;font-size:13.5px;border-top:1px soli
       <h1>Saurabh Goswami</h1>
       <p class="role">Ph.D. candidate in computational imaging</p>
       <p class="aff">Multidimensional Optical Sensing &amp; Imaging Systems (MOSIS) Lab, University of Connecticut</p>
-      <p class="lede">I study lensless cameras that replace the lens with a thin random diffuser. My work asks how far these systems can be pushed, in resolution, sampling and noise, and builds physics-informed learning methods that work within those limits.</p>
+      <p class="lede">I study lensless cameras that replace the lens with a thin random diffuser. My work asks how far these systems can be pushed, in resolution, sampling and noise, and builds physics-informed learning methods that work within those limits. Before optics, I worked in computer vision on robust image super-resolution.</p>
       <p class="market">Seeking postdoctoral positions starting in 2027.</p>
       <div class="btns">
         <a class="btn main" href="Saurabh_Goswami_CV.pdf">Download CV</a>
@@ -181,12 +183,12 @@ footer{background:var(--hero);color:#7f8691;font-size:13.5px;border-top:1px soli
         <h2>About</h2>
         <p>I am a Ph.D. candidate in Electrical Engineering at the University of Connecticut, advised by Prof. Bahram Javidi in the MOSIS Lab. My dissertation work characterizes lensless single random phase encoding (SRPE) imaging systems. I developed a correlation-based resolution criterion that generalizes the Rayleigh criterion to lensless imaging, measured how much information survives camera noise, and showed these systems keep working with orders of magnitude fewer and larger sensor pixels than a conventional camera needs.</p>
         <p>With colleagues, I apply these ideas to practical sensing: tracking moving point sources, classifying cells and blood samples without a lens, detecting optical signals underwater, and restoring 3D integral images in turbid water and low light with physics-informed neural networks.</p>
-        <p>Before UConn, I completed an M.S. by Research at IIT Madras with Prof. A. N. Rajagopalan, working on robust super-resolution of real-world faces with GANs, and interned at KLA-Tencor on super-resolution of SEM images.</p>
+        <p>I came to optics from computer vision and image processing. At IIT Madras I completed an M.S. by Research with Prof. A. N. Rajagopalan on robust super-resolution of real-world faces with GANs, and at KLA-Tencor I built networks that denoise and super-resolve electron microscope images. I remain closely engaged with that field: image restoration, generative models and robustness to real-world degradations inform how I design and analyze imaging systems today.</p>
       </div>
       <div>
         <h3>Research interests</h3>
         <ul class="tags">
-          <li>Computational imaging</li><li>Lensless and diffuser-based imaging</li><li>Physics-informed deep learning</li>
+          <li>Computational imaging</li><li>Computer vision</li><li>Image restoration and super-resolution</li><li>Robust deep learning</li><li>Generative models</li><li>Lensless and diffuser-based imaging</li><li>Physics-informed deep learning</li>
           <li>Resolution, sampling and noise limits</li><li>Information-theoretic analysis</li><li>Imaging through scattering media</li>
           <li>3D integral imaging</li><li>Biomedical optical sensing</li>
         </ul>
@@ -205,6 +207,7 @@ footer{background:var(--hero);color:#7f8691;font-size:13.5px;border-top:1px soli
 <section id="research" class="band">
   <div class="wrap">
     <h2>Research</h2>
+    <h3 class="lead">Lensless computational imaging</h3>
     <div class="thread">
       <div class="k">Resolution limits<small>Optics Express, 2023</small></div>
       <div><p>Lensless SRPE systems have no point-spread function in the usual sense, so the Rayleigh criterion does not apply. I proposed a correlation-based lateral resolution criterion that does, and used it to compare lensless and lens-based systems.</p>
@@ -228,6 +231,13 @@ footer{background:var(--hero);color:#7f8691;font-size:13.5px;border-top:1px soli
     <div class="thread">
       <div class="k">Current work<small>2026 onward</small></div>
       <div><p>An occlusion-robust diffuser-based lensless imaging system, and physics-informed learning for imaging in degraded conditions: turbidity, scattering and low light.</p></div>
+    </div>
+    <h3 class="sub">Computer vision and image processing</h3>
+    <div class="thread">
+      <div class="k">Robust face super-resolution<small>ECCV 2020 Workshop</small></div>
+      <div><p>Real low-resolution face images are degraded by mixtures of noise, blur and compression that simple downsampling models cannot describe, so super-resolution networks trained on synthetic data often break on real inputs. I built a two-module GAN that first maps a degraded face to a smooth intermediate representation and then super-resolves it. Training it with an entropy-regularized Wasserstein distance makes the output nearly invariant to the kind of degradation, and an interpolation scheme lets the user trade accuracy for robustness.</p>
+      <p>Follow-up work at IIT Madras added an adversarial-robustness scheme in which a learned degradation module searches for locally worst-case degradations without gradient ascent, and a coded-exposure deblurring method that jointly learns a per-pixel camera mask and the deblurring network.</p>
+      <p class="ref"><a href="https://doi.org/10.1007/978-3-030-66415-2_11">Robust super-resolution of real faces using smooth features</a> · <a href="https://youtu.be/ubzJgtXE9AA">Talk video</a></p></div>
     </div>
   </div>
 </section>
