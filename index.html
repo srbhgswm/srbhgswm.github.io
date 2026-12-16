@@ -21,8 +21,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171a,#eceef1);--mute:light-dark(#5a606a,#a3a9b3);
---line:light-dark(#e3e5e9,#2a2e35);--soft:light-dark(#f4f5f7,#1a1d22);
+--bg:light-dark(#ffffff,#202329);--ink:light-dark(#15171a,#eceef1);--mute:light-dark(#5a606a,#a7adb7);
+--line:light-dark(#e3e5e9,#363b44);--soft:light-dark(#f4f5f7,#2a2e35);
 --red:light-dark(#d42a24,#ff5a4f);--hero:#121417;--heroInk:#f2f3f5}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -45,6 +45,15 @@ nav .me{font-family:Archivo;font-weight:800;font-size:18px;text-decoration:none;
 nav .links{display:flex;gap:4px;flex-wrap:wrap}
 nav .links a{text-decoration:none;font-size:15px;padding:8px 10px;border-radius:6px;color:#c9cdd4}
 nav .links a:hover{color:#fff;background:#1f232a}
+nav .links a[aria-current=true]{color:#fff;box-shadow:inset 0 -2px 0 #ff5a4f;border-radius:6px 6px 0 0}
+@media(max-width:600px){
+  nav .wrap{flex-wrap:nowrap;gap:10px;padding:6px 16px}
+  nav .me{font-size:16px;white-space:nowrap;flex:none}
+  nav .links{flex:1 1 auto;min-width:0;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
+  nav .links::-webkit-scrollbar{display:none}
+  nav .links a{white-space:nowrap;font-size:14px;padding:10px 8px;flex:none}
+  nav .links a:last-child{margin-right:24px}
+}
 
 /* hero */
 header{background:var(--hero);color:var(--heroInk)}
@@ -100,6 +109,9 @@ h3.lead{font-family:Archivo;font-size:24px;font-weight:800;margin:0 0 4px}
 .news span{color:var(--red);font-weight:600;font-size:14px;padding-top:2px}
 .cite{font:inherit;font-size:13px;margin-left:6px;padding:1px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer}
 .cite:hover{color:var(--red);border-color:var(--red)}
+.more{font:inherit;font-size:15px;min-height:44px;padding:0 18px;margin-top:8px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.more:hover{border-color:var(--red);color:var(--red)}
+.job .venue{color:var(--mute);font-size:15px;margin-top:2px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .bar button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -323,8 +335,8 @@ header,.contact{background-repeat:no-repeat;background-size:cover;background-pos
       <h3 class="sec" style="margin-top:32px">Teaching</h3>
       <div class="job"><div class="when">2019 – 2020</div><div><h3>Teaching assistant, IIT Madras</h3><p>EE6132 Advanced Topics in Signal Processing (2019, 2020); EE5175 Image Signal Processing (2020).</p></div></div>
       <h3 class="sec" style="margin-top:32px">Talks</h3>
-      <div class="job"><div class="when">2023</div><div><h3>Optica Imaging Congress: 3D Image Acquisition and Display: Technology, Perception and Applications</h3><p>Lateral resolution of a coherent SRPE lensless imaging system under a correlation-based criterion. <a href="https://opg.optica.org/abstract.cfm?uri=3D-2023-DTu3A.4#videoPlayer">Video</a></p></div></div>
-      <div class="job"><div class="when">2020</div><div><h3>ECCV Workshop on Adversarial Robustness in the Real World</h3><p>Robust super-resolution of real faces using smooth features. <a href="https://youtu.be/ubzJgtXE9AA">Video</a></p></div></div>
+      <div class="job"><div class="when">2023</div><div><h3>Lateral resolution of a coherent SRPE lensless imaging system under a correlation-based criterion</h3><div class="venue">Optica Imaging Congress: 3D Image Acquisition and Display: Technology, Perception and Applications ·<a href="https://opg.optica.org/abstract.cfm?uri=3D-2023-DTu3A.4#videoPlayer">Video</a></div></div></div>
+      <div class="job"><div class="when">2020</div><div><h3>Robust super-resolution of real faces using smooth features</h3><div class="venue">ECCV Workshop on Adversarial Robustness in the Real World · <a href="https://youtu.be/ubzJgtXE9AA">Video</a></div></div></div>
     </div>
   </div>
 </section>
@@ -383,10 +395,15 @@ const E=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const me=a=>esc(a).replace('S. Goswami','<b>S. Goswami</b>');
 const pubs=document.getElementById('pubs');
+let expanded=false;
+const RECENT=Math.max(...P.map(p=>p.y))-1;
 function show(f){
-  const L=P.filter(p=>f==='all'||(f==='first'?p.f:p.k===f));
+  const all=P.filter(p=>f==='all'||(f==='first'?p.f:p.k===f));
+  const cut=f==='all'&&!expanded;
+  const L=cut?all.filter(p=>p.y>=RECENT):all;
   const ys=[...new Set(L.map(p=>p.y))];
-  pubs.innerHTML=ys.map(y=>`<div class="yr"><b>${y}</b><div>${L.filter(p=>p.y===y).map(p=>`<p class="pub">${p.d?`<a class="t" href="https://doi.org/${esc(p.d)}">${esc(p.t)}</a>`:`<span class="t">${esc(p.t)}</span>`}${p.f?'<span class="pill">First author</span>':''}<br><span class="a">${me(p.a)}</span><br><span class="v"><i>${esc(p.v)}</i>${p.d?` · <a href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a>`:''}${p.vid?` · <a href="${esc(p.vid)}">Video</a>`:''}<button class="cite" type="button" data-i="${P.indexOf(p)}" aria-label="Copy BibTeX for ${esc(p.t)}">Cite</button></span></p>`).join('')}</div></div>`).join('');
+  pubs.innerHTML=ys.map(y=>`<div class="yr"><b>${y}</b><div>${L.filter(p=>p.y===y).map(p=>`<p class="pub">${p.d?`<a class="t" href="https://doi.org/${esc(p.d)}">${esc(p.t)}</a>`:`<span class="t">${esc(p.t)}</span>`}${p.f?'<span class="pill">First author</span>':''}<br><span class="a">${me(p.a)}</span><br><span class="v"><i>${esc(p.v)}</i>${p.d?` · <a href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a>`:''}${p.vid?` · <a href="${esc(p.vid)}">Video</a>`:''}<button class="cite" type="button" data-i="${P.indexOf(p)}" aria-label="Copy BibTeX for ${esc(p.t)}">Cite</button></span></p>`).join('')}</div></div>`).join('')
+    +(cut&&L.length<all.length?`<button class="more" type="button">Show all ${all.length} publications</button>`:'');
   for(const b of document.querySelectorAll('.bar button'))b.setAttribute('aria-pressed',b.dataset.f===f);
 }
 for(const b of document.querySelectorAll('.bar button'))b.addEventListener('click',()=>show(b.dataset.f));
@@ -406,6 +423,13 @@ function bib(p){
   return `@${p.k==='j'?'article':'inproceedings'}{${last}${p.y}${word},\n`+f.map(([k,v])=>`  ${k} = {${v}}`).join(',\n')+'\n}';
 }
 pubs.addEventListener('click',async e=>{
+  if(e.target.closest('.more')){
+    expanded=true;
+    const first=pubs.querySelectorAll('.yr').length;
+    show('all');
+    pubs.querySelectorAll('.yr')[first]?.querySelector('a,button')?.focus({preventScroll:true});
+    return;
+  }
   const b=e.target.closest('.cite');if(!b)return;
   const text=bib(P[+b.dataset.i]);
   try{await navigator.clipboard.writeText(text);b.textContent='Copied';}
@@ -416,6 +440,17 @@ show('all');
 const row=x=>`<div class="job"><div class="when">${esc(x.w)}</div><div><h3>${esc(x.t)}</h3><div class="who">${esc(x.o)}</div>${x.p?`<p>${esc(x.p)}</p>`:''}</div></div>`;
 document.getElementById('jobs').innerHTML=J.map(row).join('');
 document.getElementById('edu').innerHTML=E.map(row).join('');
+
+/* highlight the menu link of the section in view */
+const navLinks=[...document.querySelectorAll('nav .links a[href^="#"]')];
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const spy=new IntersectionObserver(()=>{
+  const y=innerHeight*0.35;let cur=null;
+  for(const s of secs){if(s.getBoundingClientRect().top<=y)cur=s}
+  for(const a of navLinks)a.setAttribute('aria-current',String(cur!==null&&a.getAttribute('href')==='#'+cur.id));
+},{rootMargin:'-35% 0px -60% 0px',threshold:0});
+for(const s of secs)spy.observe(s);
+addEventListener('scroll',()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)for(const a of navLinks)a.setAttribute('aria-current',String(a.getAttribute('href')==='#contact'))},{passive:true});
 
 /* hero drawing */
 let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
