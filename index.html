@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saurabh Goswami</title>
+<title>Saurabh Goswami · Computational Imaging</title>
+<link rel="canonical" href="https://srbhgswm.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121417'/%3E%3Ccircle cx='10' cy='11' r='3' fill='%23ff5a4f'/%3E%3Ccircle cx='21' cy='9' r='2' fill='%23ff8a80'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%23ff5a4f'/%3E%3Ccircle cx='24' cy='22' r='3' fill='%23ff8a80'/%3E%3Ccircle cx='9' cy='24' r='1.6' fill='%23ff8a80'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://srbhgswm.github.io/">
+<meta property="og:title" content="Saurabh Goswami · Computational Imaging">
+<meta property="og:description" content="Ph.D. candidate at the University of Connecticut working on lensless imaging and physics-informed machine learning. Seeking postdoctoral positions from Fall 2027.">
+<meta property="og:image" content="https://srbhgswm.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A personal academic website for a computational imaging researcher, with a research summary, a filterable publication list, experience, and contact details. It opens on a dark band with a drawing of a lensless camera: point sources, a random phase mask and a speckle pattern on a sensor. Also called a homepage, academic portfolio or faculty-style profile page.">
 <meta name="description" content="Saurabh Goswami, Ph.D. candidate in computational imaging at the University of Connecticut. Lensless imaging, single random phase encoding, physics-informed deep learning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,10 +88,18 @@ h3.lead{font-family:Archivo;font-size:24px;font-weight:800;margin:0 0 4px}
 .thread .k{font-family:Archivo;font-weight:800;font-size:22px;line-height:1.15}
 .thread .k small{display:block;font-family:"IBM Plex Sans";font-weight:500;font-size:14px;color:var(--red);margin-top:6px}
 .thread p{margin:0;max-width:70ch}
+.thread p+p:not(.ref){margin-top:12px}
 .thread .ref{font-size:14.5px;color:var(--mute);margin-top:8px}
 @media(max-width:700px){.thread{grid-template-columns:minmax(0,1fr)}}
 
 /* publications */
+.news-h{margin:40px 0 12px}
+.news{list-style:none;margin:0;padding:0;max-width:820px}
+.news li{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px}
+.news li:last-child{border-bottom:1px solid var(--line)}
+.news span{color:var(--red);font-weight:600;font-size:14px;padding-top:2px}
+.cite{font:inherit;font-size:13px;margin-left:6px;padding:1px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer}
+.cite:hover{color:var(--red);border-color:var(--red)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .bar button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -163,7 +181,7 @@ header,.contact{background-repeat:no-repeat;background-size:cover;background-pos
       <p class="role">Ph.D. candidate in computational imaging</p>
       <p class="aff">Multidimensional Optical Sensing &amp; Imaging Systems (MOSIS) Lab, University of Connecticut</p>
       <p class="lede">I study lensless cameras that replace the lens with a thin random diffuser. My work asks how far these systems can be pushed, in resolution, sampling and noise, and builds physics-informed learning methods that work within those limits. Before optics, I worked in computer vision on robust image super-resolution.</p>
-      <p class="market">Seeking postdoctoral positions starting in 2027.</p>
+      <p class="market">Seeking postdoctoral positions from Fall 2027 in computational imaging and machine learning.</p>
       <div class="btns">
         <a class="btn main" href="Saurabh_Goswami_CV.pdf">Download CV</a>
         <a class="btn" href="https://scholar.google.com/citations?user=EYJu6BEAAAAJ&amp;hl=en">Google Scholar</a>
@@ -225,6 +243,13 @@ header,.contact{background-repeat:no-repeat;background-size:cover;background-pos
       <div><b>7</b><span>h-index</span></div>
     </div>
     <p class="src">Citation figures from Google Scholar, December 2026.</p>
+    <h3 class="news-h">News</h3>
+    <ul class="news">
+      <li><span>2026</span><div>New in <i>Optics Express</i>: 3D tracking and authentication of unmanned autonomous vehicles with optical ID tags. <a href="https://doi.org/10.1364/OE.614496">Paper</a></div></li>
+      <li><span>2026</span><div>Two papers at SPIE Three-Dimensional Imaging, Visualization, and Display: pixel-size robustness of lensless SRPE systems, and physics-informed low-light restoration with 3D integral imaging.</div></li>
+      <li><span>Feb 2026</span><div>New in <i>Optics Express</i>: authentication and tracking of unmanned moving vehicles with optical ID tags. <a href="https://doi.org/10.1364/OE.585822">Paper</a></div></li>
+      <li><span>2025</span><div>First-author paper in <i>IEEE Access</i> on tracking several moving point sources with a lensless camera. <a href="https://doi.org/10.1109/ACCESS.2025.3634532">Paper</a></div></li>
+    </ul>
   </div>
 </section>
 
@@ -255,6 +280,12 @@ header,.contact{background-repeat:no-repeat;background-size:cover;background-pos
     <div class="thread">
       <div class="k"><svg class="ic" viewBox="0 0 80 50" aria-hidden="true"><path class="m" d="M2 8L78 20M2 25H78M2 42L78 30"/><rect class="f" x="30" y="4" width="14" height="24" rx="2"/><path d="M76 12V40"/></svg>Current work<small>2026 onward</small></div>
       <div><p>An occlusion-robust diffuser-based lensless imaging system, and physics-informed learning for imaging in degraded conditions: turbidity, scattering and low light.</p></div>
+    </div>
+    <h3 class="sub">Where I'm heading</h3>
+    <div class="thread">
+      <div class="k"><svg class="ic" viewBox="0 0 80 50" aria-hidden="true"><path class="m d" d="M4 40C22 40 30 12 52 12"/><path d="M52 12H74M66 5L74 12L66 19"/><circle class="f" cx="4" cy="40" r="3.5"/></svg>Postdoctoral research<small>From 2027</small></div>
+      <div><p>Two directions build on my Ph.D. work. The first is designing lensless cameras around the task they serve, such as tracking or classification. I want to turn the information measures from my noise analysis into training objectives, so that the mask, the sensor sampling and the network are optimized together, with my resolution and sampling criteria as physical constraints.</p>
+      <p>The second is uncertainty that can be trusted. In a lensless camera every pixel mixes light from a large part of the scene, so reconstruction errors spread out and are hard to spot. I want learned reconstructions to come with calibrated error bounds, and to carry those guarantees through to the decisions people actually make, like a cell's class or a target's position.</p></div>
     </div>
     <h3 class="sub">Computer vision and image processing</h3>
     <div class="thread">
@@ -355,10 +386,32 @@ const pubs=document.getElementById('pubs');
 function show(f){
   const L=P.filter(p=>f==='all'||(f==='first'?p.f:p.k===f));
   const ys=[...new Set(L.map(p=>p.y))];
-  pubs.innerHTML=ys.map(y=>`<div class="yr"><b>${y}</b><div>${L.filter(p=>p.y===y).map(p=>`<p class="pub">${p.d?`<a class="t" href="https://doi.org/${esc(p.d)}">${esc(p.t)}</a>`:`<span class="t">${esc(p.t)}</span>`}${p.f?'<span class="pill">First author</span>':''}<br><span class="a">${me(p.a)}</span><br><span class="v"><i>${esc(p.v)}</i>${p.d?` · <a href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a>`:''}${p.vid?` · <a href="${esc(p.vid)}">Video</a>`:''}</span></p>`).join('')}</div></div>`).join('');
+  pubs.innerHTML=ys.map(y=>`<div class="yr"><b>${y}</b><div>${L.filter(p=>p.y===y).map(p=>`<p class="pub">${p.d?`<a class="t" href="https://doi.org/${esc(p.d)}">${esc(p.t)}</a>`:`<span class="t">${esc(p.t)}</span>`}${p.f?'<span class="pill">First author</span>':''}<br><span class="a">${me(p.a)}</span><br><span class="v"><i>${esc(p.v)}</i>${p.d?` · <a href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a>`:''}${p.vid?` · <a href="${esc(p.vid)}">Video</a>`:''}<button class="cite" type="button" data-i="${P.indexOf(p)}" aria-label="Copy BibTeX for ${esc(p.t)}">Cite</button></span></p>`).join('')}</div></div>`).join('');
   for(const b of document.querySelectorAll('.bar button'))b.setAttribute('aria-pressed',b.dataset.f===f);
 }
 for(const b of document.querySelectorAll('.bar button'))b.addEventListener('click',()=>show(b.dataset.f));
+const STOP=new Set(['a','an','the','of','on','for','with','to','in','and','using']);
+function bib(p){
+  const names=p.a.split(', ');
+  const last=names[0].split(' ').pop().toLowerCase().replace(/[^a-z]/g,'');
+  const word=(p.t.toLowerCase().match(/[a-z0-9]+/g)||[]).find(w=>!STOP.has(w))||'paper';
+  const f=[['author',names.join(' and ')],['title','{'+p.t+'}']];
+  const m=p.k==='j'&&p.v.match(/^(.*?)\s+(\d+)(?:\((\d+)\))?,\s*(.+)$/);
+  if(m){f.push(['journal',m[1]],['volume',m[2]]);if(m[3])f.push(['number',m[3]]);f.push(['pages',m[4].replace('–','--')]);}
+  else if(p.k==='j')f.push(['journal',p.v]);
+  else{const c=p.v.match(/^(.*),\s*(\d+–\d+|[0-9A-Za-z.]*\d[0-9A-Za-z.]*)$/);
+    if(c)f.push(['booktitle',c[1]],['pages',c[2].replace('–','--')]);else f.push(['booktitle',p.v]);}
+  f.push(['year',String(p.y)]);
+  if(p.d)f.push(['doi',p.d]);
+  return `@${p.k==='j'?'article':'inproceedings'}{${last}${p.y}${word},\n`+f.map(([k,v])=>`  ${k} = {${v}}`).join(',\n')+'\n}';
+}
+pubs.addEventListener('click',async e=>{
+  const b=e.target.closest('.cite');if(!b)return;
+  const text=bib(P[+b.dataset.i]);
+  try{await navigator.clipboard.writeText(text);b.textContent='Copied';}
+  catch{window.prompt('Copy the BibTeX entry:',text);}
+  setTimeout(()=>{b.textContent='Cite'},1600);
+});
 show('all');
 const row=x=>`<div class="job"><div class="when">${esc(x.w)}</div><div><h3>${esc(x.t)}</h3><div class="who">${esc(x.o)}</div>${x.p?`<p>${esc(x.p)}</p>`:''}</div></div>`;
 document.getElementById('jobs').innerHTML=J.map(row).join('');
