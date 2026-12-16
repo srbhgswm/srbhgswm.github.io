@@ -94,6 +94,8 @@ h3.lead{font-family:Archivo;font-size:24px;font-weight:800;margin:0 0 4px}
 .pub .v i{color:var(--ink)}
 .pill{display:inline-block;font-size:13px;font-weight:600;color:var(--red);margin-left:6px}
 .pub a{font-size:14px}
+.pub a.t{font-size:inherit;color:var(--ink);text-decoration:none}
+.pub a.t:hover{color:var(--red);text-decoration:underline;text-decoration-color:var(--red)}
 @media(max-width:600px){.yr{grid-template-columns:minmax(0,1fr)}.yr>b{font-size:24px}}
 
 /* experience */
@@ -313,10 +315,10 @@ header,.contact{background-repeat:no-repeat;background-size:cover;background-pos
 <script>
 {
 const P=[
-{y:2026,k:'j',t:'Security authentication and 3D tracking of unmanned autonomous vehicles with optical ID tags',a:'J. Lee, S. Goswami, B. Javidi',v:'Optics Express 34(23), 43541–43558'},
+{y:2026,k:'j',t:'Security authentication and 3D tracking of unmanned autonomous vehicles with optical ID tags',a:'J. Lee, S. Goswami, B. Javidi',v:'Optics Express 34(23), 43541–43558',d:'10.1364/OE.614496'},
 {y:2026,k:'j',t:'Security authentication and tracking of unmanned moving vehicles with optical ID tags',a:'J. Lee, S. Goswami, B. Javidi',v:'Optics Express 34(4), 7004–7020',d:'10.1364/OE.585822'},
-{y:2026,k:'c',t:'Physics-informed image restoration with simultaneous parameter estimation using 3D integral imaging under low illumination',a:'G. Aschenbrenner, G. Krishnan, J. Lee, S. Goswami, B. Javidi',v:'SPIE Three-Dimensional Imaging, Visualization, and Display 2026, vol. 14033'},
-{y:2026,k:'c',t:'Pixel size robustness of lensless single random phase encoding systems',a:'G. Aschenbrenner, S. Goswami, G. Krishnan, B. Javidi',v:'SPIE Three-Dimensional Imaging, Visualization, and Display 2026, vol. 14033'},
+{y:2026,k:'c',t:'Physics-informed image restoration with simultaneous parameter estimation using 3D integral imaging under low illumination',a:'G. Aschenbrenner, G. Krishnan, J. Lee, S. Goswami, B. Javidi',v:'SPIE Three-Dimensional Imaging, Visualization, and Display 2026, vol. 14033',d:'10.1117/12.3094997'},
+{y:2026,k:'c',t:'Pixel size robustness of lensless single random phase encoding systems',a:'G. Aschenbrenner, S. Goswami, G. Krishnan, B. Javidi',v:'SPIE Three-Dimensional Imaging, Visualization, and Display 2026, vol. 14033',d:'10.1117/12.3094995'},
 {y:2025,k:'j',f:1,t:'Multiple point-source tracking with lensless single random phase encoding optical systems',a:'S. Goswami, J. Lee, G. Krishnan, B. Javidi',v:'IEEE Access 13, 198734–198747',d:'10.1109/ACCESS.2025.3634532'},
 {y:2025,k:'j',f:1,t:'Robustness of lensless single random phase encoding systems to image sensor pixel size',a:'S. Goswami, G. Krishnan, B. Javidi',v:'Optics Express 33(4), 6987–7004',d:'10.1364/OE.546066'},
 {y:2025,k:'j',t:'Polarization-informed deep learning for 3D integral imaging restoration in turbidity',a:'G. Krishnan, B. Pal, J. Lee, K. Usmani, S. Goswami, B. Javidi',v:'Optics Express 33(25), 52562–52573',d:'10.1364/OE.579903'},
@@ -353,7 +355,7 @@ const pubs=document.getElementById('pubs');
 function show(f){
   const L=P.filter(p=>f==='all'||(f==='first'?p.f:p.k===f));
   const ys=[...new Set(L.map(p=>p.y))];
-  pubs.innerHTML=ys.map(y=>`<div class="yr"><b>${y}</b><div>${L.filter(p=>p.y===y).map(p=>`<p class="pub"><span class="t">${esc(p.t)}</span>${p.f?'<span class="pill">First author</span>':''}<br><span class="a">${me(p.a)}</span><br><span class="v"><i>${esc(p.v)}</i>${p.d?` · <a href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a>`:''}${p.vid?` · <a href="${esc(p.vid)}">Video</a>`:''}</span></p>`).join('')}</div></div>`).join('');
+  pubs.innerHTML=ys.map(y=>`<div class="yr"><b>${y}</b><div>${L.filter(p=>p.y===y).map(p=>`<p class="pub">${p.d?`<a class="t" href="https://doi.org/${esc(p.d)}">${esc(p.t)}</a>`:`<span class="t">${esc(p.t)}</span>`}${p.f?'<span class="pill">First author</span>':''}<br><span class="a">${me(p.a)}</span><br><span class="v"><i>${esc(p.v)}</i>${p.d?` · <a href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a>`:''}${p.vid?` · <a href="${esc(p.vid)}">Video</a>`:''}</span></p>`).join('')}</div></div>`).join('');
   for(const b of document.querySelectorAll('.bar button'))b.setAttribute('aria-pressed',b.dataset.f===f);
 }
 for(const b of document.querySelectorAll('.bar button'))b.addEventListener('click',()=>show(b.dataset.f));
