@@ -14,6 +14,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Saurabh Goswami","url":"https://srbhgswm.github.io/","jobTitle":"Ph.D. candidate","affiliation":{"@type":"CollegeOrUniversity","name":"University of Connecticut"},"knowsAbout":["Computational imaging","Lensless imaging","Physics-informed machine learning"],"sameAs":["https://www.linkedin.com/in/saurabh-goswami-820b2b112/","https://scholar.google.com/citations?user=EYJu6BEAAAAJ"]}</script>
 <meta name="claude:search" content="A personal academic website for a computational imaging researcher, with a research summary, a filterable publication list, experience, and contact details. It opens on a dark band with a drawing of a lensless camera: point sources, a random phase mask and a speckle pattern on a sensor. Also called a homepage, academic portfolio or faculty-style profile page.">
 <meta name="description" content="Saurabh Goswami, Ph.D. candidate in computational imaging at the University of Connecticut. Lensless imaging, single random phase encoding, physics-informed deep learning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,6 +144,9 @@ h3.lead{font-family:Archivo;font-size:24px;font-weight:800;margin:0 0 4px}
 .contact h2{margin-bottom:12px}
 .contact p{margin:0;color:#c9cdd4;max-width:56ch}
 .contact .mail{font-family:Archivo;font-weight:600;font-size:clamp(20px,2.6vw,28px);color:#fff;text-decoration:none;border-bottom:2px solid #ff5a4f;overflow-wrap:anywhere}
+.contact .prof{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.contact .prof a{color:#e6e8ec;text-decoration:none;font-size:14.5px;padding:7px 14px;border:1px solid #3a3f48;border-radius:8px}
+.contact .prof a:hover{border-color:#ff5a4f;color:#fff}
 .contact address{font-style:normal;color:#a9afb9;margin-top:14px;font-size:15px}
 footer{background:var(--hero);color:#7f8691;font-size:13.5px;border-top:1px solid #262a31;padding:18px max(5vw,16px)}
 @media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -304,7 +308,7 @@ header,.contact{background-repeat:no-repeat;background-size:cover;background-pos
       <div class="k"><svg class="ic" viewBox="0 0 80 50" aria-hidden="true"><rect class="f" x="4" y="9" width="8" height="8" opacity=".25"/><rect class="f" x="12" y="9" width="8" height="8" opacity=".7"/><rect class="f" x="20" y="9" width="8" height="8" opacity=".45"/><rect class="f" x="4" y="17" width="8" height="8" opacity=".8"/><rect class="f" x="12" y="17" width="8" height="8" opacity=".35"/><rect class="f" x="20" y="17" width="8" height="8" opacity=".9"/><rect class="f" x="4" y="25" width="8" height="8" opacity=".5"/><rect class="f" x="12" y="25" width="8" height="8" opacity=".95"/><rect class="f" x="20" y="25" width="8" height="8" opacity=".3"/><rect class="f" x="4" y="33" width="8" height="8" opacity=".6"/><rect class="f" x="12" y="33" width="8" height="8" opacity=".2"/><rect class="f" x="20" y="33" width="8" height="8" opacity=".75"/><path class="m" d="M36 25H48M44 21L48 25L44 29"/><circle cx="66" cy="25" r="13"/><circle class="f" cx="61.5" cy="22" r="1.8"/><circle class="f" cx="70.5" cy="22" r="1.8"/><path d="M60.5 30Q66 34 71.5 30"/></svg>Robust face super-resolution<small>ECCV 2020 Workshop</small></div>
       <div><p>Real low-resolution face images are degraded by mixtures of noise, blur and compression that simple downsampling models cannot describe, so super-resolution networks trained on synthetic data often break on real inputs. I built a two-module GAN that first maps a degraded face to a smooth intermediate representation and then super-resolves it. Training it with an entropy-regularized Wasserstein distance makes the output nearly invariant to the kind of degradation, and an interpolation scheme lets the user trade accuracy for robustness.</p>
       <p>Follow-up work at IIT Madras added an adversarial-robustness scheme in which a learned degradation module searches for locally worst-case degradations without gradient ascent, and a coded-exposure deblurring method that jointly learns a per-pixel camera mask and the deblurring network.</p>
-      <p class="ref"><a href="https://doi.org/10.1007/978-3-030-66415-2_11">Robust super-resolution of real faces using smooth features</a> · <a href="https://youtu.be/ubzJgtXE9AA">Talk video</a></p></div>
+      <p class="ref"><a href="https://doi.org/10.1007/978-3-030-66415-2_11">Robust super-resolution of real faces using smooth features</a> · <a href="https://youtu.be/ubzJgtXE9AA">Talk video</a> · <a href="https://github.com/srbhgswm/Robust-Super-Resolution-of-Real-Faces-using-Smooth-Features">Code</a></p></div>
     </div>
   </div>
 </section>
@@ -350,6 +354,7 @@ header,.contact{background-repeat:no-repeat;background-size:cover;background-pos
     <div>
       <a class="mail" href="mailto:saurabh.goswami@uconn.edu">saurabh.goswami@uconn.edu</a>
       <address>MOSIS Lab, Department of Electrical and Computer Engineering<br>University of Connecticut, Storrs, CT, USA</address>
+      <p class="prof"><a href="https://www.linkedin.com/in/saurabh-goswami-820b2b112/" rel="me">LinkedIn</a><a href="https://scholar.google.com/citations?user=EYJu6BEAAAAJ&amp;hl=en" rel="me">Google Scholar</a></p>
     </div>
   </div>
 </section>
@@ -379,7 +384,7 @@ const P=[
 {y:2024,k:'c',t:'Lensless imaging systems: a technological and clinical review for automated disease identification',a:'G. Aschenbrenner, P. M. Douglass, T. O’Connor, S. Goswami, K. Usmani, B. Javidi',v:'SPIE Three-Dimensional Imaging, Visualization, and Display 2024, 130410C',d:'10.1117/12.3013599'},
 {y:2023,k:'j',f:1,t:'Assessment of lateral resolution of single random phase encoded lensless imaging systems',a:'S. Goswami, P. Wani, G. Gupta, B. Javidi',v:'Optics Express 31(7), 11213–11226',d:'10.1364/OE.480591'},
 {y:2023,k:'c',f:1,t:'Analyzing lateral resolution of a coherent single random phase encoding lensless imaging system under a correlation-based criterion',a:'S. Goswami, P. Wani, G. Gupta, B. Javidi',v:'Optica Imaging Congress (3D), DTu3A.4',d:'10.1364/3D.2023.DTu3A.4',vid:'https://opg.optica.org/abstract.cfm?uri=3D-2023-DTu3A.4#videoPlayer'},
-{y:2020,k:'c',f:1,t:'Robust super-resolution of real faces using smooth features',a:'S. Goswami, Aakanksha, A. N. Rajagopalan',v:'ECCV 2020 Workshops, Springer, 169–185',d:'10.1007/978-3-030-66415-2_11',vid:'https://youtu.be/ubzJgtXE9AA'}
+{y:2020,k:'c',f:1,t:'Robust super-resolution of real faces using smooth features',a:'S. Goswami, Aakanksha, A. N. Rajagopalan',v:'ECCV 2020 Workshops, Springer, 169–185',d:'10.1007/978-3-030-66415-2_11',vid:'https://youtu.be/ubzJgtXE9AA',code:'https://github.com/srbhgswm/Robust-Super-Resolution-of-Real-Faces-using-Smooth-Features'}
 ];
 const J=[
 {w:'2021 – now',t:'Graduate Research Assistant, MOSIS Lab',o:'University of Connecticut · Advisor: Prof. Bahram Javidi',p:'Performance limits of lensless SRPE imaging (resolution, noise, sampling), point-source tracking, and collaborative work on physics-informed 3D integral imaging, underwater signal detection and lensless cell identification.'},
@@ -402,7 +407,7 @@ function show(f){
   const cut=f==='all'&&!expanded;
   const L=cut?all.filter(p=>p.y>=RECENT):all;
   const ys=[...new Set(L.map(p=>p.y))];
-  pubs.innerHTML=ys.map(y=>`<div class="yr"><b>${y}</b><div>${L.filter(p=>p.y===y).map(p=>`<p class="pub">${p.d?`<a class="t" href="https://doi.org/${esc(p.d)}">${esc(p.t)}</a>`:`<span class="t">${esc(p.t)}</span>`}${p.f?'<span class="pill">First author</span>':''}<br><span class="a">${me(p.a)}</span><br><span class="v"><i>${esc(p.v)}</i>${p.d?` · <a href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a>`:''}${p.vid?` · <a href="${esc(p.vid)}">Video</a>`:''}<button class="cite" type="button" data-i="${P.indexOf(p)}" aria-label="Copy BibTeX for ${esc(p.t)}">Cite</button></span></p>`).join('')}</div></div>`).join('')
+  pubs.innerHTML=ys.map(y=>`<div class="yr"><b>${y}</b><div>${L.filter(p=>p.y===y).map(p=>`<p class="pub">${p.d?`<a class="t" href="https://doi.org/${esc(p.d)}">${esc(p.t)}</a>`:`<span class="t">${esc(p.t)}</span>`}${p.f?'<span class="pill">First author</span>':''}<br><span class="a">${me(p.a)}</span><br><span class="v"><i>${esc(p.v)}</i>${p.d?` · <a href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a>`:''}${p.vid?` · <a href="${esc(p.vid)}">Video</a>`:''}${p.code?` · <a href="${esc(p.code)}">Code</a>`:''}<button class="cite" type="button" data-i="${P.indexOf(p)}" aria-label="Copy BibTeX for ${esc(p.t)}">Cite</button></span></p>`).join('')}</div></div>`).join('')
     +(cut&&L.length<all.length?`<button class="more" type="button">Show all ${all.length} publications</button>`:'');
   for(const b of document.querySelectorAll('.bar button'))b.setAttribute('aria-pressed',b.dataset.f===f);
 }
