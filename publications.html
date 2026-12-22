@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications · Saurabh Goswami</title>
+<link rel="canonical" href="https://srbhgswm.github.io/publications.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121417'/%3E%3Ccircle cx='10' cy='11' r='3' fill='%23ff5a4f'/%3E%3Ccircle cx='21' cy='9' r='2' fill='%23ff8a80'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%23ff5a4f'/%3E%3Ccircle cx='24' cy='22' r='3' fill='%23ff8a80'/%3E%3Ccircle cx='9' cy='24' r='1.6' fill='%23ff8a80'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://srbhgswm.github.io/publications.html">
+<meta property="og:title" content="Publications · Saurabh Goswami">
+<meta property="og:description" content="Papers by Saurabh Goswami on lensless imaging, tracking, image restoration and 3D integral imaging, filterable by topic.">
+<meta property="og:image" content="https://srbhgswm.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Papers by Saurabh Goswami on lensless imaging, tracking, image restoration and 3D integral imaging, filterable by topic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="./">Saurabh Goswami</a>
+    <div class="links">
+      <a href="./#about">About</a>
+      <a href="./#research">Research</a>
+      <a href="publications.html" aria-current="true">Publications</a>
+      <a href="./#experience">Experience</a>
+      <a href="./#contact">Contact</a>
+      <a href="Saurabh_Goswami_CV.pdf" data-goatcounter-click="cv-download" data-goatcounter-title="CV download">CV</a>
+    </div>
+  </div>
+</nav>
+
+<main class="band page">
+  <div class="wrap">
+    <h1>Publications</h1>
+    <div id="years" class="years" aria-label="Publications per year"></div>
+    <div class="filt"><h2 id="l-topic">Topic</h2><div id="topic" class="bar" role="group" aria-labelledby="l-topic"></div></div>
+    <div class="filt"><h2 id="l-type">Type</h2><div id="type" class="bar" role="group" aria-labelledby="l-type"></div></div>
+    <p id="count" class="count" role="status"></p>
+    <div id="pubs"></div>
+    <p class="src">Images are 3D-rendered illustrations of each paper, not photographs or experimental data.</p>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saurabh Goswami · Last updated December 2026</div></footer>
+
+<script src="pubs.js"></script>
+<script>
+{
+const me=a=>esc(a).replace('S. Goswami','<b>S. Goswami</b>');
+const TYPES=[['j','Journal articles'],['c','Conference papers'],['first','First author']];
+const isType=(p,k)=>k==='all'||(k==='first'?!!p.f:p.k===k), isTopic=(p,k)=>k==='all'||p.tp.includes(k);
+const pubs=document.getElementById('pubs'),count=document.getElementById('count');
+const q=new URLSearchParams(location.search);
+const pick=(v,L)=>L.some(([k])=>k===v)?v:'all';
+let topic=pick(q.get('topic'),TOPICS),type=pick(q.get('type'),TYPES);
+const bars=[['topic',[['all','All topics'],...TOPICS]],['type',[['all','All types'],...TYPES]]];
+for(const [id,L] of bars)document.getElementById(id).innerHTML=L.map(([k,n])=>`<button type="button" data-k="${k}">${esc(n)} <small></small></button>`).join('');
+function show(){
+  const L=P.filter(p=>isTopic(p,topic)&&isType(p,type));
+  const ys=[...new Set(L.map(p=>p.y))];
+  pubs.innerHTML=ys.map(y=>`<div class="yr"><b>${y}</b><div>${L.filter(p=>p.y===y).map(p=>`<div class="pub"><img src="fig/${esc(p.g)}.jpg" width="240" height="150" loading="lazy" alt="${esc(p.alt)}"><p>${p.d?`<a class="t" href="https://doi.org/${esc(p.d)}">${esc(p.t)}</a>`:`<span class="t">${esc(p.t)}</span>`}${p.f?'<span class="pill">First author</span>':''}<br><span class="a">${me(p.a)}</span><br><span class="v"><i>${esc(p.v)}</i>${p.d?` · <a href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a>`:''}${p.vid?` · <a href="${esc(p.vid)}">Video</a>`:''}${p.code?` · <a href="${esc(p.code)}">Code</a>`:''}<button class="cite" type="button" data-i="${P.indexOf(p)}" aria-label="Copy BibTeX for ${esc(p.t)}">Cite</button></span></p></div>`).join('')}</div></div>`).join('')
+    ||'<p>No papers match both filters. <button class="more reset" type="button">Show all papers</button></p>';
+  count.textContent=L.length===P.length?`${P.length} papers`:`Showing ${L.length} of ${P.length} papers`;
+  /* each count shows what that button would give with the other filter as it is */
+  for(const b of document.querySelectorAll('#topic button')){b.setAttribute('aria-pressed',b.dataset.k===topic);b.lastElementChild.textContent=P.filter(p=>isTopic(p,b.dataset.k)&&isType(p,type)).length}
+  for(const b of document.querySelectorAll('#type button')){b.setAttribute('aria-pressed',b.dataset.k===type);b.lastElementChild.textContent=P.filter(p=>isTopic(p,topic)&&isType(p,b.dataset.k)).length}
+  const u=new URLSearchParams();if(topic!=='all')u.set('topic',topic);if(type!=='all')u.set('type',type);
+  try{history.replaceState(null,'',location.pathname+(u.size?'?'+u:''))}catch{}
+}
+document.getElementById('topic').addEventListener('click',e=>{const b=e.target.closest('button');if(b){topic=b.dataset.k;show()}});
+document.getElementById('type').addEventListener('click',e=>{const b=e.target.closest('button');if(b){type=b.dataset.k;show()}});
+const STOP=new Set(['a','an','the','of','on','for','with','to','in','and','using']);
+function bib(p){
+  const names=p.a.split(', ');
+  const last=names[0].split(' ').pop().toLowerCase().replace(/[^a-z]/g,'');
+  const word=(p.t.toLowerCase().match(/[a-z0-9]+/g)||[]).find(w=>!STOP.has(w))||'paper';
+  const f=[['author',names.join(' and ')],['title','{'+p.t+'}']];
+  const m=p.k==='j'&&p.v.match(/^(.*?)\s+(\d+)(?:\((\d+)\))?,\s*(.+)$/);
+  if(m){f.push(['journal',m[1]],['volume',m[2]]);if(m[3])f.push(['number',m[3]]);f.push(['pages',m[4].replace('–','--')]);}
+  else if(p.k==='j')f.push(['journal',p.v]);
+  else{const c=p.v.match(/^(.*),\s*(\d+–\d+|[0-9A-Za-z.]*\d[0-9A-Za-z.]*)$/);
+    if(c)f.push(['booktitle',c[1]],['pages',c[2].replace('–','--')]);else f.push(['booktitle',p.v]);}
+  f.push(['year',String(p.y)]);
+  if(p.d)f.push(['doi',p.d]);
+  return `@${p.k==='j'?'article':'inproceedings'}{${last}${p.y}${word},\n`+f.map(([k,v])=>`  ${k} = {${v}}`).join(',\n')+'\n}';
+}
+pubs.addEventListener('click',async e=>{
+  if(e.target.closest('.reset')){topic=type='all';show();document.querySelector('#topic button').focus();return}
+  const b=e.target.closest('.cite');if(!b)return;
+  const text=bib(P[+b.dataset.i]);
+  try{await navigator.clipboard.writeText(text);b.textContent='Copied';}
+  catch{window.prompt('Copy the BibTeX entry:',text);}
+  setTimeout(()=>{b.textContent='Cite'},1600);
+});
+show();
+
+/* publications per year */
+const yrs=[...new Set(P.map(p=>p.y))],mx=Math.max(...yrs.map(y=>P.filter(p=>p.y===y).length));
+document.getElementById('years').innerHTML=yrs.map((y,i)=>{const j=P.filter(p=>p.y===y&&p.k==='j').length,c=P.filter(p=>p.y===y&&p.k==='c').length;
+  return `<div><b>${y}</b><span class="tr" style="width:${((j+c)/mx*100).toFixed(1)}%;animation-delay:${i*90}ms"><i class="j" style="flex:${j}"></i><i class="c" style="flex:${c}"></i></span><span class="lab">${j?j+' journal':''}${j&&c?', ':''}${c?`<span class="c">${c} conference</span>`:''}</span></div>`}).join('');
+
+}
+</script>
+<script data-goatcounter="https://srbhgswm.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

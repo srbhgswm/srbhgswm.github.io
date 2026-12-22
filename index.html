@@ -20,178 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#202329);--ink:light-dark(#15171a,#eceef1);--mute:light-dark(#5a606a,#a7adb7);
---line:light-dark(#e3e5e9,#363b44);--soft:light-dark(#f4f5f7,#2a2e35);
---red:light-dark(#d42a24,#ff5a4f);--hero:#121417;--heroInk:#f2f3f5}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
-a:hover{color:var(--red)}
-:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:3px}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
-h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:28px}
-h3{font-size:19px;font-weight:600;line-height:1.3}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.band+.band{border-top:1px solid var(--line)}
-
-/* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--hero);color:var(--heroInk);border-bottom:1px solid #262a31}
-nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
-nav .me{font-family:Archivo;font-weight:800;font-size:18px;text-decoration:none;margin-right:auto}
-nav .links{display:flex;gap:4px;flex-wrap:wrap}
-nav .links a{text-decoration:none;font-size:15px;padding:8px 10px;border-radius:6px;color:#c9cdd4}
-nav .links a:hover{color:#fff;background:#1f232a}
-nav .links a[aria-current=true]{color:#fff;box-shadow:inset 0 -2px 0 #ff5a4f;border-radius:6px 6px 0 0}
-@media(max-width:600px){
-  nav .wrap{flex-wrap:nowrap;gap:10px;padding:6px 16px}
-  nav .me{font-size:16px;white-space:nowrap;flex:none}
-  nav .links{flex:1 1 auto;min-width:0;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
-  nav .links::-webkit-scrollbar{display:none}
-  nav .links a{white-space:nowrap;font-size:14px;padding:10px 8px;flex:none}
-  nav .links a:last-child{margin-right:24px}
-}
-
-/* hero */
-header{background:var(--hero);color:var(--heroInk)}
-header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
-header h1{font-size:clamp(40px,6vw,64px);font-weight:800;margin-bottom:14px}
-header .id{display:flex;align-items:center;gap:clamp(16px,2vw,26px);margin-bottom:20px}
-header .id img{width:clamp(104px,12vw,148px);height:auto;aspect-ratio:1;border-radius:50%;flex:none;border:1px solid #3a3f48}
-header .id h1{margin:0}
-header .role{font-size:clamp(18px,2vw,21px);color:#fff;margin:0 0 6px;font-weight:500}
-header .aff{color:#a9afb9;margin:0 0 22px}
-header .lede{max-width:60ch;color:#d6d9de;margin:0 0 26px}
-.market{display:inline-block;border-left:3px solid #ff5a4f;padding:4px 0 4px 12px;color:#fff;margin:0 0 26px}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #3a3f48;color:#fff}
-.btn:hover{border-color:#ff5a4f;color:#fff}
-.btn.main{background:#d42a24;border-color:#d42a24}
-.btn.main:hover{background:#b8221d}
-figure{margin:0}
-figure svg{width:100%;height:auto;display:block}
-figcaption{font-size:14px;color:#9aa1ab;margin-top:8px}
-@media(max-width:860px){header .wrap{grid-template-columns:minmax(0,1fr)}}
-
-/* numbers */
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
-.nums b{display:block;font-family:Archivo;font-weight:800;font-size:clamp(34px,4.5vw,52px);line-height:1}
-.nums span{color:var(--mute);font-size:15px}
-.nums div:first-child b{color:var(--red)}
-.src{font-size:13px;color:var(--mute);margin-top:12px}
-@media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
-.about p{margin:0 0 16px;max-width:68ch}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.tags li{background:var(--soft);padding:6px 12px;border-radius:999px;font-size:14.5px}
-.about h3{margin-bottom:14px}
-@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
-
-/* research */
-.setup{margin:0 0 48px}
-.setup img{display:block;width:100%;height:auto;border-radius:12px;background:#121417}
-.setup figcaption{color:var(--mute)}
-.thread{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 40px;padding:26px 0;border-top:1px solid var(--line)}
-.thread:last-child{border-bottom:1px solid var(--line)}
-h3.sub{font-family:Archivo;font-size:24px;font-weight:800;margin:48px 0 4px}
-h3.lead{font-family:Archivo;font-size:24px;font-weight:800;margin:0 0 4px}
-.thread .k{font-family:Archivo;font-weight:800;font-size:22px;line-height:1.15}
-.thread .k small{display:block;font-family:"IBM Plex Sans";font-weight:500;font-size:14px;color:var(--red);margin-top:6px}
-.thread p{margin:0;max-width:70ch}
-.thread p+p:not(.ref){margin-top:12px}
-.thread .ref{font-size:14.5px;color:var(--mute);margin-top:8px}
-@media(max-width:700px){.thread{grid-template-columns:minmax(0,1fr)}}
-
-/* publications */
-.sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:18px 0 0}
-.sel a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .2s}
-.sel a:hover{border-color:var(--red);color:inherit}
-.sel img{display:block;width:100%;height:auto;background:#121417}
-.sel div{padding:16px 18px 18px}
-.sel b{display:block;font-family:Archivo;font-weight:800;font-size:20px;line-height:1.2}
-.sel small{display:block;font-weight:500;font-size:14px;color:var(--red);margin:4px 0 8px}
-.sel span{display:block;font-size:15.5px;line-height:1.5}
-h3.all{margin:52px 0 18px}
-@media(max-width:860px){.sel{grid-template-columns:minmax(0,1fr);max-width:420px}}
-.news-h{margin:40px 0 12px}
-.news{list-style:none;margin:0;padding:0;max-width:820px}
-.news li{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px}
-.news li:last-child{border-bottom:1px solid var(--line)}
-.news span{color:var(--red);font-weight:600;font-size:14px;padding-top:2px}
-.cite{font:inherit;font-size:13px;margin-left:6px;padding:1px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer}
-.cite:hover{color:var(--red);border-color:var(--red)}
-.more{font:inherit;font-size:15px;min-height:44px;padding:0 18px;margin-top:8px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
-.more:hover{border-color:var(--red);color:var(--red)}
-.job .venue{color:var(--mute);font-size:15px;margin-top:2px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.bar button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.yr{display:grid;grid-template-columns:minmax(0,90px) minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
-.yr>b{font-family:Archivo;font-weight:800;font-size:30px;line-height:1;color:var(--mute)}
-.pub{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:center;margin:0 0 26px}
-.pub p{margin:0}
-.pub img{display:block;width:100%;height:auto;border-radius:8px;background:#121417;border:1px solid light-dark(transparent,#363b44)}
-.pub .t{font-weight:600}
-.pub .a,.pub .v{font-size:15px;color:var(--mute)}
-.pub .a b{color:var(--ink);font-weight:600}
-.pub .v i{color:var(--ink)}
-.pill{display:inline-block;font-size:13px;font-weight:600;color:var(--red);margin-left:6px}
-.pub a{font-size:14px}
-.pub a.t{font-size:inherit;color:var(--ink);text-decoration:none}
-.pub a.t:hover{color:var(--red);text-decoration:underline;text-decoration-color:var(--red)}
-@media(max-width:700px){.pub{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:32px}.pub img{max-width:300px}}
-@media(max-width:600px){.yr{grid-template-columns:minmax(0,1fr)}.yr>b{font-size:24px}}
-
-/* experience */
-.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
-.cols h3.sec{font-family:Archivo;font-size:22px;font-weight:800;margin-bottom:10px}
-.job{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
-.job .when{font-size:14.5px;color:var(--mute);padding-top:2px}
-.job p{margin:4px 0 0;font-size:15.5px}
-.job .who{color:var(--mute);font-size:15px}
-@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
-
-/* contact */
-.contact{background:var(--hero);color:var(--heroInk)}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
-.contact h2{margin-bottom:12px}
-.contact p{margin:0;color:#c9cdd4;max-width:56ch}
-.contact .mail{font-family:Archivo;font-weight:600;font-size:clamp(20px,2.6vw,28px);color:#fff;text-decoration:none;border-bottom:2px solid #ff5a4f;overflow-wrap:anywhere}
-.contact .prof{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.contact .prof a{color:#e6e8ec;text-decoration:none;font-size:14.5px;padding:7px 14px;border:1px solid #3a3f48;border-radius:8px}
-.contact .prof a:hover{border-color:#ff5a4f;color:#fff}
-.contact address{font-style:normal;color:#a9afb9;margin-top:14px;font-size:15px}
-footer{background:var(--hero);color:#7f8691;font-size:13.5px;border-top:1px solid #262a31;padding:18px max(5vw,16px)}
-@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
-/* motion and visuals */
-#raysIn line,#raysOut line{stroke-dasharray:6 9;animation:flow 1.1s linear infinite}
-#raysOut line{animation-duration:1.7s}
-@keyframes flow{to{stroke-dashoffset:-15}}
-header,.contact{background-repeat:no-repeat;background-size:cover;background-position:center}
-.ic{display:block;width:84px;height:50px;margin-bottom:12px;color:var(--red)}
-.ic *{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ic .m{stroke:var(--mute);stroke-width:1.5}
-.ic .f{fill:currentColor;stroke:none}
-.ic .d{stroke-dasharray:3 5}
-.years{display:grid;gap:8px;max-width:640px;margin:0 0 32px}
-.years div{display:grid;grid-template-columns:44px minmax(0,320px) auto;justify-content:start;align-items:center;gap:12px;font-size:14.5px;color:var(--mute)}
-.years b{font-family:Archivo;color:var(--ink)}
-.years .tr{display:flex;height:14px;transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
-.years .tr i{display:block;height:100%}
-.years .tr .j{background:var(--ink)}
-.years .tr .c{background:var(--red)}
-.years .lab .c{color:var(--red)}
-@keyframes grow{from{transform:scaleX(0)}}
-.pub{transition:transform .2s}
-.pub:hover{transform:translateX(4px)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#raysIn line,#raysOut line,.years .tr{animation:none}.pub:hover{transform:none}}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
@@ -201,7 +30,7 @@ header,.contact{background-repeat:no-repeat;background-size:cover;background-pos
     <div class="links">
       <a href="#about">About</a>
       <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
+      <a href="publications.html">Publications</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
       <a href="Saurabh_Goswami_CV.pdf" data-goatcounter-click="cv-download" data-goatcounter-title="CV download">CV</a>
@@ -338,18 +167,13 @@ header,.contact{background-repeat:no-repeat;background-size:cover;background-pos
 
 <section id="publications" class="band">
   <div class="wrap">
-    <h2>Publications</h2>
-    <h3 class="lead">Selected papers</h3>
+    <h2>Selected papers</h2>
     <div id="sel" class="sel"></div>
-    <h3 class="lead all">All papers</h3>
-    <div id="years" class="years" aria-label="Publications per year"></div>
-    <div class="bar" role="group" aria-label="Filter publications">
-      <button id="f-all" data-f="all" aria-pressed="true">All</button>
-      <button id="f-j" data-f="j" aria-pressed="false">Journal articles</button>
-      <button id="f-c" data-f="c" aria-pressed="false">Conference papers</button>
-      <button id="f-first" data-f="first" aria-pressed="false">First author</button>
+    <div class="browse">
+      <h3>Browse all papers by topic</h3>
+      <ul id="topics" class="topics"></ul>
+      <a class="more" href="publications.html">All publications</a>
     </div>
-    <div id="pubs"></div>
     <p class="src">Images are 3D-rendered illustrations of each paper, not photographs or experimental data.</p>
   </div>
 </section>
@@ -387,32 +211,9 @@ header,.contact{background-repeat:no-repeat;background-size:cover;background-pos
 </section>
 <footer><div class="wrap">© 2026 Saurabh Goswami · Last updated December 2026</div></footer>
 
+<script src="pubs.js"></script>
 <script>
 {
-const P=[
-{y:2026,k:'j',t:'Security authentication and 3D tracking of unmanned autonomous vehicles with optical ID tags',a:'J. Lee, S. Goswami, B. Javidi',v:'Optics Express 34(23), 43541–43558',d:'10.1364/OE.614496',g:'lee-2026-uav-3d',alt:'A drone flying a glowing 3D path inside a wireframe box, watched by a camera array and a lensless speckle sensor.'},
-{y:2026,k:'j',t:'Security authentication and tracking of unmanned moving vehicles with optical ID tags',a:'J. Lee, S. Goswami, B. Javidi',v:'Optics Express 34(4), 7004–7020',d:'10.1364/OE.585822',g:'lee-2026-umv',alt:'A small vehicle carrying an optical ID tag sends light through a red optical key onto a sensor showing speckle, with a padlock beside it.'},
-{y:2026,k:'c',t:'Physics-informed image restoration with simultaneous parameter estimation using 3D integral imaging under low illumination',a:'G. Aschenbrenner, G. Krishnan, J. Lee, S. Goswami, B. Javidi',v:'SPIE Three-Dimensional Imaging, Visualization, and Display 2026, vol. 14033',d:'10.1117/12.3094997',g:'aschenbrenner-2026-lowlight',alt:'A screen showing one scene half dark and noisy and half restored, next to a bar chart shaped like a bell curve.'},
-{y:2026,k:'c',t:'Pixel size robustness of lensless single random phase encoding systems',a:'G. Aschenbrenner, S. Goswami, G. Krishnan, B. Javidi',v:'SPIE Three-Dimensional Imaging, Visualization, and Display 2026, vol. 14033',d:'10.1117/12.3094995',g:'aschenbrenner-2026-pixel',alt:'A laser beam spreads through a diffuser onto a sensor with very large pixels.'},
-{y:2025,k:'j',f:1,t:'Multiple point-source tracking with lensless single random phase encoding optical systems',a:'S. Goswami, J. Lee, G. Krishnan, B. Javidi',v:'IEEE Access 13, 198734–198747',d:'10.1109/ACCESS.2025.3634532',g:'goswami-2025-tracking',alt:'Three glowing point sources with curved trails shine through a diffuser onto a sensor showing speckle.'},
-{y:2025,k:'j',f:1,t:'Robustness of lensless single random phase encoding systems to image sensor pixel size',a:'S. Goswami, G. Krishnan, B. Javidi',v:'Optics Express 33(4), 6987–7004',d:'10.1364/OE.546066',g:'goswami-2025-pixel',alt:'Light from a striped pattern passes through a diffuser onto two sensors, one with small pixels and one with large pixels.'},
-{y:2025,k:'j',t:'Polarization-informed deep learning for 3D integral imaging restoration in turbidity',a:'G. Krishnan, B. Pal, J. Lee, K. Usmani, S. Goswami, B. Javidi',v:'Optics Express 33(25), 52562–52573',d:'10.1364/OE.579903',g:'krishnan-2025-polarization',alt:'A model house in a tank of murky water, viewed by a camera array through two polarizers.'},
-{y:2025,k:'j',t:'Physics informed image restoration under low illumination with simultaneous parameter estimation using 3D integral imaging and Bayesian neural networks',a:'G. Krishnan, J. Lee, S. Goswami, B. Javidi',v:'Optics Express 33(3), 6121–6134',d:'10.1364/OE.546780',g:'krishnan-2025-lowlight',alt:'Three dark, noisy views of a model house beside one clean restored view and a bell-shaped bar chart.'},
-{y:2025,k:'j',t:'Automated lensless blood sample identification through scattering media using deep learning architectures',a:'G. Gupta, R. Joshi, S. Goswami, S. Santaniello, B. Javidi',v:'Optics Express 33(3), 4534–4549',d:'10.1364/OE.546326',g:'gupta-2025-blood',alt:'A laser lights red blood cells held between two diffusers, forming speckle on a sensor.'},
-{y:2025,k:'c',t:'Lensless object sensing and classification in long wave infrared using random phase encoding',a:'G. Aschenbrenner, K. Usmani, S. Goswami, B. Javidi',v:'SPIE Three-Dimensional Imaging, Visualization, and Display 2025, 1346516',d:'10.1117/12.3053544',g:'aschenbrenner-2025-lwir',alt:'A warm object imaged through a lens, and the same object seen through two thin diffusers.'},
-{y:2025,k:'c',t:'An overview of a three-dimensional integral imaging-based image descattering and recovery using physics-informed unsupervised CycleGAN',a:'G. Krishnan, S. Goswami, R. Joshi, G. Aschenbrenner, B. Javidi',v:'SPIE Three-Dimensional Imaging, Visualization, and Display 2025, 134651E',d:'10.1117/12.3054462',g:'krishnan-2025-descatter',alt:'A camera array looks at a model house in murky water, and a screen shows the clear recovered view.'},
-{y:2025,k:'c',t:'An overview of a diffuser-based lensless underwater optical signal detection system in degraded environment',a:'Y. Huang, G. Krishnan, S. Goswami, G. Aschenbrenner, B. Javidi',v:'SPIE Three-Dimensional Imaging, Visualization, and Display 2025, 134651F',d:'10.1117/12.3054469',g:'huang-2025-overview',alt:'A long one-dimensional sensor, a shorter one with fewer pixels, and red blocks spelling out the received bits.'},
-{y:2024,k:'j',f:1,t:'Robustness of single random phase encoding lensless imaging with camera noise',a:'S. Goswami, G. Krishnan, B. Javidi',v:'Optics Express 32(4), 4916–4930',d:'10.1364/OE.510950',g:'goswami-2024-noise',alt:'Two sensors showing the same speckle pattern, one clean and one covered in camera noise.'},
-{y:2024,k:'j',t:'Lensless object classification in long wave infrared using random phase encoding',a:'G. Aschenbrenner, K. Usmani, S. Goswami, B. Javidi',v:'Optical Engineering 63(11), 111809',d:'10.1117/1.OE.63.11.111809',g:'aschenbrenner-2024-lwir',alt:'Heat from a glowing object passes through two diffusers and forms speckle on an infrared sensor.'},
-{y:2024,k:'j',t:'Review: Advances in lensless random phase encoded imaging for automated cell identification',a:'G. Aschenbrenner, S. Goswami, K. Usmani, B. Javidi',v:'Optical Engineering 63(11), 111814',d:'10.1117/1.OE.63.11.111814',g:'aschenbrenner-2024-review',alt:'Three kinds of cell, each with its own diffuser and its own speckle pattern on a sensor.'},
-{y:2024,k:'j',t:'Underwater optical signal detection system using diffuser-based lensless imaging',a:'Y. Huang, G. Krishnan, S. Goswami, B. Javidi',v:'Optics Express 32(2), 1489–1500',d:'10.1364/OE.512438',g:'huang-2024-underwater',alt:'A light source in a water tank shines past an obstacle to a row of three lensless cameras.'},
-{y:2024,k:'j',t:'Three-dimensional integral imaging-based image descattering and recovery using physics informed unsupervised CycleGAN',a:'G. Krishnan, S. Goswami, R. Joshi, B. Javidi',v:'Optics Express 32(2), 1825–1835',d:'10.1364/OE.510830',g:'krishnan-2024-cyclegan',alt:'Clean and turbid views of the same scene on two screens, linked by two arrows in a cycle.'},
-{y:2024,k:'c',f:1,t:'Robustness of single random phase encoding lensless imaging systems to reducing number of sensor pixels by orders of magnitude and increasing sensor pixel size',a:'S. Goswami, P. M. Douglass, P. Wani, G. Gupta, B. Javidi',v:'SPIE Three-Dimensional Imaging, Visualization, and Display 2024, 130410J',d:'10.1117/12.3013752',g:'goswami-2024-pixels',alt:'Three sensors showing the same speckle pattern with progressively fewer and larger pixels.'},
-{y:2024,k:'c',t:'Lensless imaging systems: a technological and clinical review for automated disease identification',a:'G. Aschenbrenner, P. M. Douglass, T. O’Connor, S. Goswami, K. Usmani, B. Javidi',v:'SPIE Three-Dimensional Imaging, Visualization, and Display 2024, 130410C',d:'10.1117/12.3013599',g:'aschenbrenner-2024-clinical',alt:'Normal and sickle-shaped red blood cells floating in front of a sensor showing speckle.'},
-{y:2023,k:'j',f:1,t:'Assessment of lateral resolution of single random phase encoded lensless imaging systems',a:'S. Goswami, P. Wani, G. Gupta, B. Javidi',v:'Optics Express 31(7), 11213–11226',d:'10.1364/OE.480591',g:'goswami-2023-resolution',alt:'Two closely spaced point sources shine through a diffuser onto a sensor showing speckle.'},
-{y:2023,k:'c',f:1,t:'Analyzing lateral resolution of a coherent single random phase encoding lensless imaging system under a correlation-based criterion',a:'S. Goswami, P. Wani, G. Gupta, B. Javidi',v:'Optica Imaging Congress (3D), DTu3A.4',d:'10.1364/3D.2023.DTu3A.4',vid:'https://opg.optica.org/abstract.cfm?uri=3D-2023-DTu3A.4#videoPlayer',g:'goswami-2023-oic',alt:'Two point sources seen through a lens, giving two spots, and through a diffuser, giving speckle.'},
-{y:2020,k:'c',f:1,t:'Robust super-resolution of real faces using smooth features',a:'S. Goswami, Aakanksha, A. N. Rajagopalan',v:'ECCV 2020 Workshops, Springer, 169–185',d:'10.1007/978-3-030-66415-2_11',vid:'https://youtu.be/ubzJgtXE9AA',code:'https://github.com/srbhgswm/Robust-Super-Resolution-of-Real-Faces-using-Smooth-Features',g:'goswami-2020-faces',alt:'Three screens showing a pixelated face, a smooth version and a sharp restored face.'}
-];
 const J=[
 {w:'2021 – now',t:'Graduate Research Assistant, MOSIS Lab',o:'University of Connecticut · Advisor: Prof. Bahram Javidi',p:'Performance limits of lensless SRPE imaging (resolution, noise, sampling), point-source tracking, and collaborative work on physics-informed 3D integral imaging, underwater signal detection and lensless cell identification.'},
 {w:'2018 – 2021',t:'Graduate Researcher, IPCV Lab',o:'IIT Madras · Advisor: Prof. A. N. Rajagopalan',p:'Robust GAN-based super-resolution of real-world faces, adversarial robustness for super-resolution, and coded-exposure deblurring with a learned per-pixel mask.'},
@@ -429,52 +230,8 @@ const SEL=[
 ['goswami-2024-noise','Holding up under camera noise','When camera noise is strong, the diffuser-based system keeps more of the information in its point spread function than a lens-based one does.'],
 ['goswami-2025-pixel','How large can the pixels be?','A closed-form limit on sensor pixel size, set by the input frequency and the optics. Lensless systems tolerate much larger pixels than lens-based ones.']
 ];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const me=a=>esc(a).replace('S. Goswami','<b>S. Goswami</b>');
 document.getElementById('sel').innerHTML=SEL.map(([g,h,s])=>{const p=P.find(q=>q.g===g);return `<a href="https://doi.org/${esc(p.d)}"><img src="fig/${g}.jpg" width="240" height="150" loading="lazy" alt="${esc(p.alt)}"><div><b>${esc(h)}</b><small>${esc(p.v.replace(/ \d.*/,''))}, ${p.y}</small><span>${esc(s)}</span></div></a>`}).join('');
-const pubs=document.getElementById('pubs');
-let expanded=false;
-const RECENT=Math.max(...P.map(p=>p.y))-1;
-function show(f){
-  const all=P.filter(p=>f==='all'||(f==='first'?p.f:p.k===f));
-  const cut=f==='all'&&!expanded;
-  const L=cut?all.filter(p=>p.y>=RECENT):all;
-  const ys=[...new Set(L.map(p=>p.y))];
-  pubs.innerHTML=ys.map(y=>`<div class="yr"><b>${y}</b><div>${L.filter(p=>p.y===y).map(p=>`<div class="pub"><img src="fig/${esc(p.g)}.jpg" width="240" height="150" loading="lazy" alt="${esc(p.alt)}"><p>${p.d?`<a class="t" href="https://doi.org/${esc(p.d)}">${esc(p.t)}</a>`:`<span class="t">${esc(p.t)}</span>`}${p.f?'<span class="pill">First author</span>':''}<br><span class="a">${me(p.a)}</span><br><span class="v"><i>${esc(p.v)}</i>${p.d?` · <a href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a>`:''}${p.vid?` · <a href="${esc(p.vid)}">Video</a>`:''}${p.code?` · <a href="${esc(p.code)}">Code</a>`:''}<button class="cite" type="button" data-i="${P.indexOf(p)}" aria-label="Copy BibTeX for ${esc(p.t)}">Cite</button></span></p></div>`).join('')}</div></div>`).join('')
-    +(cut&&L.length<all.length?`<button class="more" type="button">Show all ${all.length} publications</button>`:'');
-  for(const b of document.querySelectorAll('.bar button'))b.setAttribute('aria-pressed',b.dataset.f===f);
-}
-for(const b of document.querySelectorAll('.bar button'))b.addEventListener('click',()=>show(b.dataset.f));
-const STOP=new Set(['a','an','the','of','on','for','with','to','in','and','using']);
-function bib(p){
-  const names=p.a.split(', ');
-  const last=names[0].split(' ').pop().toLowerCase().replace(/[^a-z]/g,'');
-  const word=(p.t.toLowerCase().match(/[a-z0-9]+/g)||[]).find(w=>!STOP.has(w))||'paper';
-  const f=[['author',names.join(' and ')],['title','{'+p.t+'}']];
-  const m=p.k==='j'&&p.v.match(/^(.*?)\s+(\d+)(?:\((\d+)\))?,\s*(.+)$/);
-  if(m){f.push(['journal',m[1]],['volume',m[2]]);if(m[3])f.push(['number',m[3]]);f.push(['pages',m[4].replace('–','--')]);}
-  else if(p.k==='j')f.push(['journal',p.v]);
-  else{const c=p.v.match(/^(.*),\s*(\d+–\d+|[0-9A-Za-z.]*\d[0-9A-Za-z.]*)$/);
-    if(c)f.push(['booktitle',c[1]],['pages',c[2].replace('–','--')]);else f.push(['booktitle',p.v]);}
-  f.push(['year',String(p.y)]);
-  if(p.d)f.push(['doi',p.d]);
-  return `@${p.k==='j'?'article':'inproceedings'}{${last}${p.y}${word},\n`+f.map(([k,v])=>`  ${k} = {${v}}`).join(',\n')+'\n}';
-}
-pubs.addEventListener('click',async e=>{
-  if(e.target.closest('.more')){
-    expanded=true;
-    const first=pubs.querySelectorAll('.yr').length;
-    show('all');
-    pubs.querySelectorAll('.yr')[first]?.querySelector('a,button')?.focus({preventScroll:true});
-    return;
-  }
-  const b=e.target.closest('.cite');if(!b)return;
-  const text=bib(P[+b.dataset.i]);
-  try{await navigator.clipboard.writeText(text);b.textContent='Copied';}
-  catch{window.prompt('Copy the BibTeX entry:',text);}
-  setTimeout(()=>{b.textContent='Cite'},1600);
-});
-show('all');
+document.getElementById('topics').innerHTML=TOPICS.map(([k,n])=>`<li><a href="publications.html?topic=${k}">${esc(n)} <small>${P.filter(p=>p.tp.includes(k)).length}</small></a></li>`).join('');
 const row=x=>`<div class="job"><div class="when">${esc(x.w)}</div><div><h3>${esc(x.t)}</h3><div class="who">${esc(x.o)}</div>${x.p?`<p>${esc(x.p)}</p>`:''}</div></div>`;
 document.getElementById('jobs').innerHTML=J.map(row).join('');
 document.getElementById('edu').innerHTML=E.map(row).join('');
@@ -522,11 +279,6 @@ const hero=document.getElementById('srpe');
 const io=new IntersectionObserver(es=>{on=es[0].isIntersecting});io.observe(hero);
 function tick(t){if(on)place(t);requestAnimationFrame(tick)}
 place(0);if(!still)requestAnimationFrame(tick);
-
-/* publications per year */
-const yrs=[...new Set(P.map(p=>p.y))],mx=Math.max(...yrs.map(y=>P.filter(p=>p.y===y).length));
-document.getElementById('years').innerHTML=yrs.map((y,i)=>{const j=P.filter(p=>p.y===y&&p.k==='j').length,c=P.filter(p=>p.y===y&&p.k==='c').length;
-  return `<div><b>${y}</b><span class="tr" style="width:${((j+c)/mx*100).toFixed(1)}%;animation-delay:${i*90}ms"><i class="j" style="flex:${j}"></i><i class="c" style="flex:${c}"></i></span><span class="lab">${j?j+' journal':''}${j&&c?', ':''}${c?`<span class="c">${c} conference</span>`:''}</span></div>`}).join('');
 
 /* faint speckle texture on the dark bands */
 const tex=(w,h,n)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');for(let i=0;i<n;i++){x.fillStyle=`rgba(255,90,79,${(r()*0.16).toFixed(3)})`;x.beginPath();x.arc(r()*w,r()*h,0.5+r()*1.8,0,7);x.fill()}return `url(${c.toDataURL()})`};
