@@ -94,6 +94,9 @@ figcaption{font-size:14px;color:#9aa1ab;margin-top:8px}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
 
 /* research */
+.setup{margin:0 0 48px}
+.setup img{display:block;width:100%;height:auto;border-radius:12px;background:#121417}
+.setup figcaption{color:var(--mute)}
 .thread{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 40px;padding:26px 0;border-top:1px solid var(--line)}
 .thread:last-child{border-bottom:1px solid var(--line)}
 h3.sub{font-family:Archivo;font-size:24px;font-weight:800;margin:48px 0 4px}
@@ -291,6 +294,7 @@ header,.contact{background-repeat:no-repeat;background-size:cover;background-pos
 <section id="research" class="band">
   <div class="wrap">
     <h2>Research</h2>
+    <figure class="setup"><img src="fig/srpe-setup.jpg" width="1800" height="772" loading="lazy" alt="3D render of a lensless camera on an optical table: a red laser beam passes through a round frosted diffuser and forms speckle on a bare image sensor."><figcaption>A lensless camera: laser light passes through a thin diffuser and reaches a bare image sensor as speckle. 3D render, not to scale.</figcaption></figure>
     <h3 class="lead">Lensless computational imaging</h3>
     <div class="thread">
       <div class="k"><svg class="ic" viewBox="0 0 80 50" aria-hidden="true"><path class="m" d="M2 46H78"/><path d="M4 45C20 45 22 8 30 8S40 45 56 45"/><path class="m" d="M24 45C40 45 42 8 50 8S60 45 76 45"/></svg>Resolution limits<small>Optics Express, 2023</small></div>
