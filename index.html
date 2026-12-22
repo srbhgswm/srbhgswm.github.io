@@ -228,9 +228,11 @@ const E=[
 const SEL=[
 ['goswami-2023-resolution','Resolution without a lens','A correlation-based criterion for lateral resolution. In simulation, a diffuser-based camera resolves two points about as well as an equivalent camera with a lens.'],
 ['goswami-2024-noise','Holding up under camera noise','When camera noise is strong, the diffuser-based system keeps more of the information in its point spread function than a lens-based one does.'],
-['goswami-2025-pixel','How large can the pixels be?','A closed-form limit on sensor pixel size, set by the input frequency and the optics. Lensless systems tolerate much larger pixels than lens-based ones.']
+['goswami-2025-pixel','How large can the pixels be?','A closed-form limit on sensor pixel size, set by the input frequency and the optics. Lensless systems tolerate much larger pixels than lens-based ones.'],
+['goswami-2025-tracking','Tracking without forming an image','Follows several point sources, each moving on its own, directly from the speckle they cast on a lensless sensor. No image is reconstructed along the way.'],
+['goswami-2020-faces','Super-resolving real, degraded faces','A two-stage GAN maps a degraded face to smooth features, then to a sharp image. An entropy-regularized Wasserstein distance keeps the output stable across kinds of degradation.','ECCV Workshops, 2020']
 ];
-document.getElementById('sel').innerHTML=SEL.map(([g,h,s])=>{const p=P.find(q=>q.g===g);return `<a href="https://doi.org/${esc(p.d)}"><img src="fig/${g}.jpg" width="240" height="150" loading="lazy" alt="${esc(p.alt)}"><div><b>${esc(h)}</b><small>${esc(p.v.replace(/ \d.*/,''))}, ${p.y}</small><span>${esc(s)}</span></div></a>`}).join('');
+document.getElementById('sel').innerHTML=SEL.map(([g,h,s,w])=>{const p=P.find(q=>q.g===g);return `<a href="https://doi.org/${esc(p.d)}"><img src="fig/${g}.jpg" width="240" height="150" loading="lazy" alt="${esc(p.alt)}"><div><b>${esc(h)}</b><small>${esc(w||p.v.replace(/ \d.*/,'')+', '+p.y)}</small><span>${esc(s)}</span></div></a>`}).join('');
 document.getElementById('topics').innerHTML=TOPICS.map(([k,n])=>`<li><a href="publications.html?topic=${k}">${esc(n)} <small>${P.filter(p=>p.tp.includes(k)).length}</small></a></li>`).join('');
 const row=x=>`<div class="job"><div class="when">${esc(x.w)}</div><div><h3>${esc(x.t)}</h3><div class="who">${esc(x.o)}</div>${x.p?`<p>${esc(x.p)}</p>`:''}</div></div>`;
 document.getElementById('jobs').innerHTML=J.map(row).join('');
